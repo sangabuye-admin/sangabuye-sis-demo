@@ -579,3 +579,22 @@ setInterval(() => {
     topbar.appendChild(btn);
   }
 }, 800);
+(function isolateDemoStorage() {
+  const origGet = localStorage.getItem.bind(localStorage);
+  const origSet = localStorage.setItem.bind(localStorage);
+  const origRem = localStorage.removeItem.bind(localStorage);
+
+  localStorage.getItem = function(k) {
+    if (k && k.startsWith('sgb_')) return origGet('demo_' + k);
+    return origGet(k);
+  };
+  localStorage.setItem = function(k, v) {
+    if (k && k.startsWith('sgb_')) return origSet('demo_' + k, v);
+    return origSet(k, v);
+  };
+  localStorage.removeItem = function(k) {
+    if (k && k.startsWith('sgb_')) return origRem('demo_' + k);
+    return origRem(k);
+  };
+})();
+
