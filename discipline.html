@@ -112,6 +112,20 @@
     if (img) img.src = p.photo || 'shule2.jpg';
     if (nm) nm.innerText = p.full_name;
   }
+  window.toggleDiscSidebar = function() {
+    const sb = document.getElementById('discSidebar');
+    if (sb) sb.classList.toggle('collapsed');
+  };
+
+  function refreshTopProfileBadge() {
+    const p = getMyProfile();
+    const img = document.getElementById('topAvatarImg');
+    const nm = document.getElementById('topUserName');
+    const rl = document.getElementById('topUserRole');
+    if (img) img.src = p.photo || 'shule2.jpg';
+    if (nm) nm.innerText = p.full_name;
+    if (rl) rl.innerText = p.title;
+  }
 
   function getAcademicStudents() {
     if (typeof SGB === 'undefined' || !SGB.select) return [];
