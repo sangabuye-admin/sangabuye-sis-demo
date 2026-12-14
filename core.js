@@ -352,6 +352,7 @@ const SGB = {
     ['DASHIBODI YA MWALIMU', 'TEACHER DASHBOARD'], ['MKUU WA SHULE', 'HEADMASTER OFFICE'],
     ['MKURUGENZI (DIRECTOR)', 'SCHOOL DIRECTOR'], ['TOVUTI YA MZAZI', 'PARENT PORTAL'],
     ['TOVUTI YA MWANAFUNZI', 'STUDENT PORTAL'], ['MAKTABA YA SHULE', 'SCHOOL LIBRARY'],
+    ['OFISI YA NIDHAMU', 'ABC OFFICE'], ['OFISI YA MAKAMU WA MKUU WA SHULE', 'OFISI  YA MAZINGIRA NA MICHEZO'],
     ['MABWENI & ZAHANATI', 'HOSTELS & SICKBAY'], ['Jina la Mwanafunzi', 'Student Full Name'],
     ['Namba ya Usajili', 'Registration Number'], ['Simu ya Mzazi', 'Parent Phone'],
     ['Aina ya Malipo', 'Payment Category'], ['Kiasi Kilicholipwa', 'Amount Paid'],
