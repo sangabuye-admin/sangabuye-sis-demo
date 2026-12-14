@@ -127,6 +127,24 @@
     }
   </style>
 </head>
+  <script>
+  (function routeNewRoles() {
+    function checkAndRedirect() {
+      if (typeof SGB === 'undefined' || !SGB.getCurrentUser) return;
+      const u = SGB.getCurrentUser();
+      if (!u || !u.role) return;
+      const r = String(u.role).toLowerCase().trim();
+      if (r === 'deputy_head' || r === 'makamu') {
+        window.location.href = 'deputy_head.html';
+      } else if (r === 'discipline' || r === 'nidhamu') {
+        window.location.href = 'discipline.html';
+      }
+    }
+    window.addEventListener('DOMContentLoaded', checkAndRedirect);
+    setInterval(checkAndRedirect, 800);
+  })();
+</script>
+
 <body>
 <!-- 1. TANGAZO LA MKUU WA SHULE LINALOTEMBEA KULIA -> KUSHOTO -->
 <div class="hm-banner">
