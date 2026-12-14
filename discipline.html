@@ -7,20 +7,29 @@
   <script src="core.js?v=7.5"></script>
   <style>
     * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
-    body { margin: 0; background: #f1f5f9; color: #1e293b; }
-    .topbar { background: linear-gradient(90deg, #7f1d1d, #b91c1c); color: white; padding: 11px 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.2); }
-    .user-chip { display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.14); padding: 4px 10px; border-radius: 25px; cursor: pointer; }
-    .user-chip img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; border: 1.5px solid #fff; background: #fff; }
-    .tabs { display: flex; gap: 6px; padding: 10px 16px; background: white; border-bottom: 1px solid #cbd5e1; flex-wrap: wrap; }
-    .tab-btn { padding: 7px 11px; border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 7px; font-weight: bold; font-size: 11.6px; cursor: pointer; color: #7f1d1d; }
-    .tab-btn.active { background: #b91c1c; color: white; border-color: #b91c1c; }
-    .wrap { max-width: 1160px; margin: 14px auto; padding: 0 14px; }
+    body { margin: 0; background: #f1f5f9; color: #1e293b; display: flex; flex-direction: column; min-height: 100vh; }
+    .topbar { background: linear-gradient(90deg, #7f1d1d, #b91c1c); color: white; padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.2); position: sticky; top: 0; z-index: 1000; }
+    .burger-btn { background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.35); color: white; font-size: 19px; padding: 4px 10px; border-radius: 6px; cursor: pointer; line-height: 1.2; }
+    .burger-btn:hover { background: rgba(255,255,255,0.3); }
+    .layout-shell { display: flex; flex: 1; min-height: calc(100vh - 52px); }
+    .sidebar { width: 255px; background: #1e1b1b; color: #f8fafc; display: flex; flex-direction: column; transition: width 0.25s ease, transform 0.25s ease; flex-shrink: 0; border-right: 1px solid #334155; }
+    .sidebar.collapsed { width: 0; overflow: hidden; border-right: none; }
+    .sb-profile { padding: 18px 14px 14px; text-align: center; background: linear-gradient(180deg, #450a0a, #1e1b1b); border-bottom: 1px solid #3f3f46; cursor: pointer; }
+    .sb-profile img { width: 74px; height: 74px; border-radius: 50%; object-fit: cover; border: 3px solid #f87171; background: #fff; margin-bottom: 8px; }
+    .sb-profile .sb-name { font-weight: bold; font-size: 13.5px; color: #fff; }
+    .sb-profile .sb-role { font-size: 11px; color: #fca5a5; margin-top: 2px; }
+    .sb-menu { padding: 10px 8px; display: flex; flex-direction: column; gap: 4px; overflow-y: auto; }
+    .tab-btn { width: 100%; text-align: left; padding: 9px 12px; border: none; background: transparent; border-radius: 7px; font-weight: 600; font-size: 12.2px; cursor: pointer; color: #e2e8f0; display: flex; align-items: center; gap: 8px; transition: 0.15s; }
+    .tab-btn:hover { background: rgba(255,255,255,0.1); color: #fff; }
+    .tab-btn.active { background: #b91c1c; color: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.25); }
+    .main-content { flex: 1; padding: 16px; overflow-x: hidden; }
+    .wrap { max-width: 1120px; margin: 0 auto; }
     .card { background: white; padding: 15px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-bottom: 14px; overflow-x: auto; }
-    .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-bottom: 14px; }
     .kpi { background: white; padding: 12px; border-radius: 9px; border-left: 4px solid #b91c1c; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
     .kpi small { color: #64748b; font-weight: bold; font-size: 10.5px; }
     .kpi h3 { margin: 4px 0 0; font-size: 20px; color: #0f172a; }
-    .chart-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 14px; margin-bottom: 14px; }
+    .chart-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; margin-bottom: 14px; }
     input, select, textarea { width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 12.5px; }
     table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 11.8px; }
     th, td { border: 1px solid #e2e8f0; padding: 6.5px 8px; text-align: left; }
@@ -35,39 +44,52 @@
     .word-editor { min-height: 115px; border: 1px solid #cbd5e1; padding: 10px; border-radius: 0 0 6px 6px; background: white; font-size: 13px; line-height: 1.55; outline: none; }
     .letter-a4, .letter-a4 * { font-family: 'Times New Roman', Georgia, serif !important; }
     .letter-a4 { background: white; border: 1px solid #94a3b8; padding: 16mm 18mm; max-width: 210mm; margin: 12px auto; line-height: 1.65; font-size: 13.5px; color: #000; }
-    @media print { .topbar, .tabs, .no-print { display: none !important; } body { background: white; } .card { box-shadow: none; padding: 0; } .letter-a4 { border: none; margin: 0; padding: 5mm; width: 100%; } @page { size: A4 portrait; margin: 12mm; } }
+    @media (max-width: 768px) {
+      .sidebar { position: fixed; top: 50px; bottom: 0; left: 0; z-index: 999; width: 250px; }
+      .sidebar.collapsed { transform: translateX(-100%); width: 250px; }
+    }
+    @media print { .topbar, .sidebar, .no-print { display: none !important; } body { background: white; display: block; } .main-content { padding: 0; } .card { box-shadow: none; padding: 0; } .letter-a4 { border: none; margin: 0; padding: 5mm; width: 100%; } @page { size: A4 portrait; margin: 12mm; } }
   </style>
 </head>
 <body>
   <div class="topbar">
     <div style="display:flex; align-items:center; gap:10px;">
+      <button type="button" class="burger-btn" onclick="toggleDiscSidebar()" title="Ficha / Onyesha Menyu">☰</button>
       <strong>⚖️ OFISI YA NIDHAMU YA SHULE (DISCIPLINE OFFICE)</strong>
     </div>
-    <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-      <div class="user-chip" onclick="openDiscTab('profile', document.getElementById('tabProfileBtn'))" title="Bofya kufungua Wasifu Wako">
-        <img id="topAvatarImg" src="shule2.jpg" alt="Profile">
-        <span id="topUserName" style="font-size:12px; font-weight:bold;">Mwalimu wa Nidhamu</span>
-      </div>
+    <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
       <button type="button" class="btn b-green" onclick="syncAcademicStudents()">🔄 Vuta Majina Taaluma</button>
       <button type="button" class="btn b-blue" onclick="goBackPrev()">⬅️ Rudi</button>
       <button type="button" class="btn b-amber" onclick="SGB.logout()">🚪 Logout</button>
     </div>
   </div>
 
-  <div class="tabs">
-    <button type="button" class="tab-btn active" onclick="openDiscTab('dashboard', this)">📊 1. Dashibodi & Chati</button>
-    <button type="button" class="tab-btn" onclick="openDiscTab('log', this)">🚨 2. Daftari la Kesi & Pongezi</button>
-    <button type="button" class="tab-btn" onclick="openDiscTab('summons', this)">✉️ 3. Wito wa Mzazi (A4)</button>
-    <button type="button" class="tab-btn" onclick="openDiscTab('committee', this)">⚖️ 4. Kamati ya Nidhamu</button>
-    <button type="button" class="tab-btn" onclick="openDiscTab('history', this)">🔍 5. Historia ya Mwanafunzi</button>
-    <button type="button" class="tab-btn" onclick="openDiscTab('suspension', this)">📜 6. Kusimamishwa (A4)</button>
-    <button type="button" class="tab-btn" onclick="openDiscTab('bond', this)">🤝 7. Hati ya Ahadi (A4)</button>
-    <button type="button" class="tab-btn" onclick="openDiscTab('prefects', this)">🛡️ 8. Baraza la Viongozi</button>
-    <button type="button" class="tab-btn" onclick="openDiscTab('disc_clearance', this)">✅ 9. Saini ya Clearance</button>
-    <button type="button" id="tabProfileBtn" class="tab-btn" onclick="openDiscTab('profile', this)">👤 10. Wasifu & Picha Yangu</button>
+  <div class="layout-shell">
+    <aside class="sidebar" id="discSidebar">
+      <div class="sb-profile" onclick="openDiscTab('profile', document.getElementById('tabProfileBtn'))" title="Bofya kubadili Wasifu & Picha">
+        <img id="topAvatarImg" src="shule2.jpg" alt="Profile">
+        <div class="sb-name" id="topUserName">Mwalimu wa Nidhamu</div>
+        <div class="sb-role" id="topUserRole">Ofisi ya Nidhamu</div>
+      </div>
+      <nav class="sb-menu">
+        <button type="button" class="tab-btn active" onclick="openDiscTab('dashboard', this)">📊 1. Dashibodi & Chati</button>
+        <button type="button" class="tab-btn" onclick="openDiscTab('log', this)">🚨 2. Daftari la Kesi & Pongezi</button>
+        <button type="button" class="tab-btn" onclick="openDiscTab('summons', this)">✉️ 3. Wito wa Mzazi (A4)</button>
+        <button type="button" class="tab-btn" onclick="openDiscTab('committee', this)">⚖️ 4. Kamati ya Nidhamu</button>
+        <button type="button" class="tab-btn" onclick="openDiscTab('history', this)">🔍 5. Historia ya Mwanafunzi</button>
+        <button type="button" class="tab-btn" onclick="openDiscTab('suspension', this)">📜 6. Kusimamishwa (A4)</button>
+        <button type="button" class="tab-btn" onclick="openDiscTab('bond', this)">🤝 7. Hati ya Ahadi (A4)</button>
+        <button type="button" class="tab-btn" onclick="openDiscTab('prefects', this)">🛡️ 8. Baraza la Viongozi</button>
+        <button type="button" class="tab-btn" onclick="openDiscTab('disc_clearance', this)">✅ 9. Saini ya Clearance</button>
+        <button type="button" id="tabProfileBtn" class="tab-btn" onclick="openDiscTab('profile', this)">👤 10. Wasifu & Picha Yangu</button>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <div class="wrap" id="discArea"></div>
+    </main>
   </div>
 
-  <div class="wrap" id="discArea"></div>
 <script>
   const baseUser = (typeof SGB !== 'undefined' && SGB.getCurrentUser) ? (SGB.getCurrentUser() || { username: 'nidhamu', full_name: 'Mwalimu Mkuu wa Nidhamu', role: 'discipline' }) : { username: 'nidhamu', full_name: 'Mwalimu Mkuu wa Nidhamu', role: 'discipline' };
 
