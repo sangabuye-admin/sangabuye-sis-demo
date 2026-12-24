@@ -1,0 +1,190 @@
+/* SANGABUYE SIS - MODERN EYE-COMFORT UI/UX DESIGN SYSTEM */
+@import url('https://googleapis.com');
+
+:root {
+  --sgb-bg-main: #f4f7fb;
+  --sgb-bg-surface: #ffffff;
+  --sgb-bg-subtle: #f8fafc;
+  --sgb-text-primary: #1e293b;
+  --sgb-text-secondary: #475569;
+  --sgb-border-soft: #e2e8f0;
+  --sgb-brand-navy: #0f294a;
+  --sgb-brand-blue: #1d4ed8;
+  --sgb-brand-emerald: #059669;
+  --sgb-brand-amber: #d97706;
+  --sgb-shadow-sm: 0 2px 8px rgba(15, 41, 74, 0.05);
+  --sgb-shadow-md: 0 10px 25px -5px rgba(15, 41, 74, 0.08), 0 4px 10px -2px rgba(15, 41, 74, 0.04);
+}
+
+body.sgb-dark-mode {
+  --sgb-bg-main: #0b1120;
+  --sgb-bg-surface: #111827;
+  --sgb-bg-subtle: #1e293b;
+  --sgb-text-primary: #f1f5f9;
+  --sgb-text-secondary: #cbd5e1;
+  --sgb-border-soft: #334155;
+  --sgb-shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.35);
+  --sgb-shadow-md: 0 12px 28px rgba(0, 0, 0, 0.45);
+}
+
+/* 1. Msingi wa Ukurasa & Maandishi Tulivu */
+body {
+  font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif !important;
+  background-color: var(--sgb-bg-main) !important;
+  color: var(--sgb-text-primary) !important;
+  line-height: 1.55 !important;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* 2. Kadi & Paneli za Kisasa (Soft Elevation & Rounded Corners) */
+.panel, .card, .box, .stat-card, .kpi-card {
+  background: var(--sgb-bg-surface) !important;
+  color: var(--sgb-text-primary) !important;
+  border: 1px solid var(--sgb-border-soft) !important;
+  border-radius: 14px !important;
+  box-shadow: var(--sgb-shadow-sm) !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.card:hover, .stat-card:hover, .kpi-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--sgb-shadow-md) !important;
+}
+
+.panel h3, .panel h4, .card h4 {
+  color: var(--sgb-brand-navy);
+  font-weight: 700 !important;
+  letter-spacing: -0.01em;
+}
+
+body.sgb-dark-mode .panel h3,
+body.sgb-dark-mode .panel h4,
+body.sgb-dark-mode .card h4 {
+  color: #93c5fd !important;
+}
+
+/* 3. Upau wa Pembeni (Sidebar) & Vitufe vya Menyu */
+.sidebar, aside {
+  background: linear-gradient(180deg, #0b1f3a 0%, #102d54 55%, #091930 100%) !important;
+  box-shadow: 4px 0 20px rgba(11, 31, 58, 0.15) !important;
+}
+
+.menu-btn, .sidebar button, aside button {
+  border-radius: 10px !important;
+  font-weight: 600 !important;
+  font-size: 13px !important;
+  padding: 10px 13px !important;
+  margin-bottom: 4px !important;
+  transition: all 0.2s ease !important;
+}
+
+.menu-btn:hover, .sidebar button:hover {
+  transform: translateX(4px);
+  background: rgba(255, 255, 255, 0.14) !important;
+}
+
+.menu-btn.active {
+  background: linear-gradient(90deg, #1d4ed8 0%, #0284c7 100%) !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 12px rgba(29, 78, 216, 0.4) !important;
+}
+
+/* 4. Upau wa Juu (Topbar) */
+.topbar, header {
+  background: var(--sgb-bg-surface) !important;
+  border-bottom: 1px solid var(--sgb-border-soft) !important;
+  box-shadow: var(--sgb-shadow-sm) !important;
+}
+
+/* 5. Visanduku vya Kuandikia (Inputs, Selects, Textareas) */
+input[type="text"],
+input[type="number"],
+input[type="date"],
+input[type="tel"],
+input[type="email"],
+input[type="password"],
+select,
+textarea {
+  background-color: var(--sgb-bg-subtle) !important;
+  color: var(--sgb-text-primary) !important;
+  border: 1.5px solid var(--sgb-border-soft) !important;
+  border-radius: 9px !important;
+  padding: 8px 11px !important;
+  font-family: inherit !important;
+  font-size: 13px !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease !important;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none !important;
+  border-color: #2563eb !important;
+  background-color: var(--sgb-bg-surface) !important;
+  box-shadow: 0 0 0 3.5px rgba(37, 99, 235, 0.15) !important;
+}
+
+/* 6. Vitufe vya Kisasa (Modern Tactile Buttons) */
+.btn {
+  border-radius: 9px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.01em;
+  padding: 8px 14px !important;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease !important;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08) !important;
+}
+
+.btn:hover {
+  transform: translateY(-1.5px);
+  filter: brightness(1.06);
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.14) !important;
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn-blue { background: linear-gradient(135deg, #1d4ed8, #2563eb) !important; color: #fff !important; }
+.btn-green { background: linear-gradient(135deg, #059669, #10b981) !important; color: #fff !important; }
+.btn-amber { background: linear-gradient(135deg, #d97706, #f59e0b) !important; color: #fff !important; }
+.btn-red { background: linear-gradient(135deg, #dc2626, #ef4444) !important; color: #fff !important; }
+
+/* 7. Majedwali ya Kisasa (Clean Scannable Tables) */
+table {
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  border-radius: 10px !important;
+  overflow: hidden;
+  border: 1px solid var(--sgb-border-soft) !important;
+}
+
+table thead th {
+  background: linear-gradient(180deg, #0f294a 0%, #163a66 100%) !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+  font-size: 12.2px !important;
+  padding: 10px 9px !important;
+  border: none !important;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+table tbody td {
+  padding: 9px 9px !important;
+  border-bottom: 1px solid var(--sgb-border-soft) !important;
+  border-right: 1px solid var(--sgb-border-soft) !important;
+  font-size: 12.8px !important;
+}
+
+table tbody tr:nth-child(even) {
+  background-color: var(--sgb-bg-subtle);
+}
+
+table tbody tr:hover {
+  background-color: rgba(37, 99, 235, 0.06) !important;
+}
+
+/* 8. Scrollbar Laini */
+::-webkit-scrollbar { width: 7px; height: 7px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: #64748b; }
